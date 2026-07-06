@@ -1,80 +1,100 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
+const Navbar = ({ isOpen, setIsOpen }) => {
   const menuItems = [
-    { name: 'Dashboard', path: '/', icon: 'ph:house-bold', activeColor: 'bg-neo-yellow' },
-    { name: 'Alternatif', path: '/alternatif', icon: 'ph:users-three-bold', activeColor: 'bg-neo-orange' },
-    { name: 'Kriteria & Bobot', path: '/kriteria', icon: 'ph:sliders-horizontal-bold', activeColor: 'bg-neo-green' },
-    { name: 'Kalkulator SAW', path: '/kalkulator', icon: 'ph:calculator-bold', activeColor: 'bg-neo-blue' },
-    { name: 'Perangkingan', path: '/perangkingan', icon: 'ph:trophy-bold', activeColor: 'bg-neo-pink' },
+    { name: 'Dashboard', path: '/', icon: 'ph:house-bold' },
+    { name: 'Alternatif', path: '/alternatif', icon: 'ph:users-three-bold' },
+    { name: 'Kriteria & Bobot', path: '/kriteria', icon: 'ph:sliders-horizontal-bold' },
+    { name: 'Kalkulator SAW', path: '/kalkulator', icon: 'ph:calculator-bold' },
+    { name: 'Perangkingan', path: '/perangkingan', icon: 'ph:trophy-bold' },
   ];
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#F7F6F0] border-b-4 border-black px-4 py-3 md:px-8">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        
-        {/* Brand Logo */}
-        <NavLink 
-          to="/" 
-          className="flex items-center gap-2 px-3 py-1 bg-neo-yellow border-3 border-black shadow-[3px_3px_0px_#000] font-black text-xl hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#000] transition-all"
-        >
-          <Icon icon="ph:storefront-bold" className="text-2xl" />
-          <span>Lookmanstore.id</span>
-        </NavLink>
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
 
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-4">
-          {menuItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              className={({ isActive }) => 
-                `flex items-center gap-2 px-4 py-2 border-3 border-black font-extrabold text-sm transition-all neo-shadow-sm hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[3px_3px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#000] ${
-                  isActive ? `${item.activeColor} translate-x-[-1px] translate-y-[-1px] shadow-[3px_3px_0px_#000]` : 'bg-white hover:bg-gray-50'
-                }`
-              }
-            >
-              <Icon icon={item.icon} className="text-lg" />
-              <span>{item.name}</span>
-            </NavLink>
-          ))}
+      {/* Sidebar Container */}
+      <aside className={`
+        fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-100 flex flex-col
+        transform ${isOpen ? 'translate-x-0' : '-translate-x-full'} 
+        lg:translate-x-0 lg:static lg:h-screen transition-transform duration-300 ease-in-out shrink-0
+      `}>
+        {/* Brand Header */}
+        <div className="h-16 px-6 border-b border-slate-100 flex items-center justify-between">
+          <NavLink 
+            to="/" 
+            className="flex items-center gap-2.5 font-bold text-slate-800 hover:text-indigo-600 transition-colors"
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
+              <Icon icon="ph:storefront-bold" className="text-lg" />
+            </div>
+            <span className="text-lg tracking-tight font-extrabold">Lookmanstore.id</span>
+          </NavLink>
+
+          {/* Close button for mobile */}
+          <button
+            onClick={() => setIsOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-50 hover:text-slate-700 transition-colors"
+          >
+            <Icon icon="ph:x-bold" className="text-lg" />
+          </button>
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 bg-white border-3 border-black shadow-[3px_3px_0px_#000] hover:bg-neo-yellow hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[4px_4px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#000] transition-all"
-        >
-          <Icon icon={isOpen ? 'ph:x-bold' : 'ph:list-bold'} className="text-2xl" />
-        </button>
-      </div>
-
-      {/* Mobile Menu Dropdown */}
-      {isOpen && (
-        <div className="lg:hidden mt-3 p-4 bg-white border-4 border-black shadow-[6px_6px_0px_#000] flex flex-col gap-3 transition-all">
+        {/* Navigation Links */}
+        <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto">
           {menuItems.map((item) => (
             <NavLink
               key={item.name}
               to={item.path}
               onClick={() => setIsOpen(false)}
               className={({ isActive }) => 
-                `flex items-center gap-3 p-3 border-3 border-black font-extrabold text-base transition-all ${
-                  isActive ? `${item.activeColor} shadow-[3px_3px_0px_#000]` : 'bg-[#F7F6F0] hover:bg-gray-100'
+                `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                  isActive 
+                    ? 'bg-indigo-50/80 text-indigo-600' 
+                    : 'text-slate-600 hover:bg-slate-50/50 hover:text-slate-900'
                 }`
               }
             >
-              <Icon icon={item.icon} className="text-xl" />
-              <span>{item.name}</span>
+              {({ isActive }) => (
+                <>
+                  <Icon 
+                    icon={item.icon} 
+                    className={`text-lg transition-colors ${
+                      isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-500'
+                    }`} 
+                  />
+                  <span>{item.name}</span>
+                </>
+              )}
             </NavLink>
           ))}
+        </nav>
+
+        {/* User / Org Profile Footer */}
+        <div className="p-4 border-t border-slate-100 bg-slate-50/50">
+          <div className="flex items-center gap-3 p-2 rounded-xl">
+            <div className="w-9 h-9 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-xs uppercase">
+              LM
+            </div>
+            <div className="flex-1 min-w-0">
+              <h4 className="text-xs font-semibold text-slate-800 truncate">Administrator</h4>
+              <p className="text-[10px] text-slate-400 truncate">Lookmanstore.id SPK</p>
+            </div>
+          </div>
         </div>
-      )}
-    </nav>
+      </aside>
+    </>
   );
 };
 
 export default Navbar;
+

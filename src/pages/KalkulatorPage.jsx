@@ -34,60 +34,60 @@ const KalkulatorPage = () => {
   const { minMax, stepDetails, rankings } = calculateSAWSteps(alternatives, criteria, scores);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-8">
       
       {/* Title Header */}
-      <div className="flex flex-col border-b-4 border-black pb-4">
-        <h2 className="text-3xl font-black uppercase flex items-center gap-2">
-          <Icon icon="ph:calculator-bold" className="text-neo-blue" />
+      <div className="flex flex-col border-b border-slate-100 pb-5">
+        <h2 className="text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2 tracking-tight">
+          <Icon icon="ph:calculator-bold" className="text-indigo-600" />
           <span>Kalkulator & Perhitungan SAW</span>
         </h2>
-        <p className="font-extrabold text-xs text-gray-600">
+        <p className="text-xs text-slate-500 mt-1 font-normal">
           Masukkan nilai alternatif untuk setiap kriteria dan saksikan proses normalisasi matematika secara langsung.
         </p>
       </div>
 
       {/* STEP 1: MATRIKS KEPUTUSAN AWAL (X) */}
-      <section className="flex flex-col gap-4">
-        <div className="flex items-center gap-2 w-fit px-3 py-1 bg-neo-blue text-white border-3 border-black shadow-[3px_3px_0px_#000] font-black text-sm uppercase">
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center gap-1.5 w-fit px-3 py-1.5 bg-indigo-50 text-indigo-700 border border-indigo-100/50 font-semibold text-[11px] rounded-lg uppercase tracking-wider">
           Langkah 1: Matriks Keputusan Awal (X)
         </div>
         
-        <p className="font-bold text-xs text-gray-600">
+        <p className="text-[11px] text-slate-400 font-normal">
           *Ubah nilai pada sel input di bawah ini. Data disimpan secara otomatis saat kursor meninggalkan kotak input (onBlur).
         </p>
 
         {alternatives.length === 0 || criteria.length === 0 ? (
-          <div className="bg-white p-8 neo-border neo-shadow text-center">
-            <h4 className="font-black text-sm">Alternatif atau Kriteria Belum Ditentukan!</h4>
-            <p className="text-xs mt-1 text-gray-500">Silakan tambahkan data alternatif dan kriteria terlebih dahulu di menu yang tersedia.</p>
+          <div className="bg-white p-8 rounded-2xl border border-slate-100 text-center shadow-sm">
+            <h4 className="font-bold text-sm text-slate-700">Alternatif atau Kriteria Belum Ditentukan</h4>
+            <p className="text-xs text-slate-400 mt-1 font-normal">Silakan tambahkan data alternatif dan kriteria terlebih dahulu di menu yang tersedia.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto bg-white neo-border neo-shadow">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-slate-100 shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-neo-blue text-white border-b-3 border-black">
-                  <th className="p-3 font-black text-xs border-r-3 border-black w-48">Alternatif</th>
+                <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase tracking-wider text-[10px] font-semibold">
+                  <th className="p-4 w-48 border-r border-slate-100">Alternatif</th>
                   {criteria.map(c => (
-                    <th key={c.id} className="p-3 border-r-3 border-black text-center min-w-[140px]">
-                      <div className="font-black text-xs">{c.name}</div>
-                      <div className="text-[10px] font-mono opacity-80 uppercase mt-0.5">
+                    <th key={c.id} className="p-3 border-r border-slate-100 text-center min-w-[140px]">
+                      <div className="font-bold text-slate-700">{c.name}</div>
+                      <div className="text-[9px] font-mono text-slate-400 uppercase mt-0.5">
                         {c.id} ({c.type}) | w={c.weight.toFixed(2)}
                       </div>
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {alternatives.map(alt => (
-                  <tr key={alt.id} className="border-b-3 border-black">
-                    <td className="p-3 font-extrabold text-xs bg-gray-50 border-r-3 border-black">
+                  <tr key={alt.id} className="hover:bg-slate-50/20 text-slate-700 text-xs font-semibold">
+                    <td className="p-4 bg-slate-50/50 border-r border-slate-100 font-bold text-slate-800 text-xs">
                       {alt.name}
                     </td>
                     {criteria.map(c => {
                       const cellValue = localScores[alt.id]?.[c.id] ?? '';
                       return (
-                        <td key={c.id} className="p-2 border-r-3 border-black">
+                        <td key={c.id} className="p-2 border-r border-slate-100 text-center">
                           <input
                             type="number"
                             step="any"
@@ -95,7 +95,7 @@ const KalkulatorPage = () => {
                             value={cellValue}
                             onChange={(e) => handleLocalChange(alt.id, c.id, e.target.value)}
                             onBlur={(e) => handleBlur(alt.id, c.id, e.target.value)}
-                            className="w-full p-2 font-mono font-bold text-center border-2 border-black bg-[#F7F6F0] focus:bg-white focus:outline-none transition-colors"
+                            className="w-full max-w-[120px] mx-auto p-2 font-mono text-center text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-indigo-500 bg-slate-50/50 focus:bg-white text-slate-800 font-semibold transition-colors"
                           />
                         </td>
                       );
@@ -110,8 +110,8 @@ const KalkulatorPage = () => {
 
       {/* STEP 2: PENENTUAN MIN/MAX KRITERIA */}
       {criteria.length > 0 && alternatives.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center gap-2 w-fit px-3 py-1 bg-neo-yellow border-3 border-black shadow-[3px_3px_0px_#000] font-black text-sm uppercase">
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center gap-1.5 w-fit px-3 py-1.5 bg-amber-50 text-amber-700 border border-amber-100/50 font-semibold text-[11px] rounded-lg uppercase tracking-wider">
             Langkah 2: Nilai Pembagi (Min / Max Kriteria)
           </div>
 
@@ -119,22 +119,26 @@ const KalkulatorPage = () => {
             {criteria.map(c => {
               const bounds = minMax[c.id] || { min: 0, max: 0 };
               return (
-                <div key={c.id} className="bg-white p-4 neo-border neo-shadow flex flex-col gap-1">
-                  <span className="font-extrabold text-xs uppercase text-gray-500">{c.id} - {c.name}</span>
-                  <span className="font-black text-xs px-2 py-0.5 border border-black bg-gray-100 w-fit uppercase">
+                <div key={c.id} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex flex-col gap-2">
+                  <span className="font-bold text-[11px] uppercase text-slate-400 truncate" title={`${c.id} - ${c.name}`}>{c.id} - {c.name}</span>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 border w-fit uppercase rounded-md ${
+                    c.type === 'benefit' 
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-100' 
+                      : 'bg-rose-50 text-rose-700 border-rose-100'
+                  }`}>
                     Tipe: {c.type}
                   </span>
-                  <div className="flex gap-2 mt-2 pt-2 border-t border-dashed border-black font-mono text-xs">
+                  <div className="flex gap-2 mt-1 pt-2 border-t border-dashed border-slate-100 font-mono text-xs">
                     <div className="flex-grow">
-                      <span className="text-[10px] text-gray-600 block">Min</span>
-                      <span className="font-extrabold text-neo-pink">{bounds.min.toFixed(2)}</span>
+                      <span className="text-[9px] text-slate-450 block font-sans font-medium">Min</span>
+                      <span className="font-bold text-rose-600">{bounds.min.toFixed(2)}</span>
                     </div>
-                    <div className="flex-grow border-l-2 border-gray-300 pl-2">
-                      <span className="text-[10px] text-gray-600 block">Max</span>
-                      <span className="font-extrabold text-neo-green">{bounds.max.toFixed(2)}</span>
+                    <div className="flex-grow border-l border-slate-150 pl-2">
+                      <span className="text-[9px] text-slate-450 block font-sans font-medium">Max</span>
+                      <span className="font-bold text-emerald-600">{bounds.max.toFixed(2)}</span>
                     </div>
                   </div>
-                  <div className="mt-2 text-[10px] font-bold text-gray-700 bg-gray-100 p-1 text-center">
+                  <div className="mt-1 text-[10px] font-semibold text-slate-600 bg-slate-50 p-1.5 rounded-md text-center">
                     Pembagi = {c.type === 'benefit' ? `Max (${bounds.max.toFixed(2)})` : `Min (${bounds.min.toFixed(2)})`}
                   </div>
                 </div>
@@ -146,36 +150,36 @@ const KalkulatorPage = () => {
 
       {/* STEP 3: NORMALISASI MATRIKS (R) */}
       {criteria.length > 0 && alternatives.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center gap-2 w-fit px-3 py-1 bg-neo-green border-3 border-black shadow-[3px_3px_0px_#000] font-black text-sm uppercase">
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center gap-1.5 w-fit px-3 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-100/50 font-semibold text-[11px] rounded-lg uppercase tracking-wider">
             Langkah 3: Matriks Normalisasi (R)
           </div>
           
-          <div className="overflow-x-auto bg-white neo-border neo-shadow">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-slate-100 shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-neo-green text-black border-b-3 border-black">
-                  <th className="p-3 font-black text-xs border-r-3 border-black w-48">Alternatif</th>
+                <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase tracking-wider text-[10px] font-semibold">
+                  <th className="p-4 w-48 border-r border-slate-100">Alternatif</th>
                   {criteria.map(c => (
-                    <th key={c.id} className="p-3 border-r-3 border-black text-center min-w-[150px]">
-                      <div className="font-black text-xs">{c.name}</div>
-                      <div className="text-[10px] font-mono opacity-80 uppercase mt-0.5">{c.id}</div>
+                    <th key={c.id} className="p-3 border-r border-slate-100 text-center min-w-[150px]">
+                      <div className="font-bold text-slate-700">{c.name}</div>
+                      <div className="text-[9px] font-mono text-slate-400 uppercase mt-0.5">{c.id}</div>
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {alternatives.map(alt => (
-                  <tr key={alt.id} className="border-b-3 border-black">
-                    <td className="p-3 font-extrabold text-xs bg-gray-50 border-r-3 border-black">
+                  <tr key={alt.id} className="hover:bg-slate-50/20 text-slate-700 text-xs">
+                    <td className="p-4 bg-slate-50/50 border-r border-slate-100 font-bold text-slate-800 text-xs">
                       {alt.name}
                     </td>
                     {criteria.map(c => {
                       const detail = stepDetails[alt.id]?.[c.id] || { normalizedValue: 0, equation: '0 / 0' };
                       return (
-                        <td key={c.id} className="p-3 border-r-3 border-black text-center font-mono">
-                          <div className="text-[10px] text-gray-500 font-semibold mb-0.5">{detail.equation}</div>
-                          <div className="font-black text-sm text-neo-green">{detail.normalizedValue.toFixed(4)}</div>
+                        <td key={c.id} className="p-3 border-r border-slate-100 text-center font-mono">
+                          <div className="text-[10px] text-slate-400 mb-0.5">{detail.equation}</div>
+                          <div className="font-bold text-sm text-emerald-600">{detail.normalizedValue.toFixed(4)}</div>
                         </td>
                       );
                     })}
@@ -189,39 +193,39 @@ const KalkulatorPage = () => {
 
       {/* STEP 4: PERKALIAN BOBOT & NILAI AKHIR (V) */}
       {criteria.length > 0 && alternatives.length > 0 && (
-        <section className="flex flex-col gap-4">
-          <div className="flex items-center gap-2 w-fit px-3 py-1 bg-neo-pink text-white border-3 border-black shadow-[3px_3px_0px_#000] font-black text-sm uppercase">
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center gap-1.5 w-fit px-3 py-1.5 bg-rose-50 text-rose-700 border border-rose-100/50 font-semibold text-[11px] rounded-lg uppercase tracking-wider">
             Langkah 4: Nilai Preferensi / Skor Akhir (V)
           </div>
           
-          <div className="overflow-x-auto bg-white neo-border neo-shadow">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-slate-100 shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-neo-pink text-white border-b-3 border-black">
-                  <th className="p-3 font-black text-xs border-r-3 border-black w-48">Alternatif</th>
-                  <th className="p-3 border-r-3 border-black text-center">
-                    <div className="font-black text-xs">Penjumlahan Bobot * Kriteria</div>
-                    <div className="text-[10px] opacity-85 font-mono">∑ (R_ij * W_j)</div>
+                <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase tracking-wider text-[10px] font-semibold">
+                  <th className="p-4 w-48 border-r border-slate-100">Alternatif</th>
+                  <th className="p-3 border-r border-slate-100 text-center">
+                    <div className="font-bold text-slate-750">Penjumlahan Bobot * Kriteria</div>
+                    <div className="text-[9px] text-slate-400 font-mono">∑ (R_ij * W_j)</div>
                   </th>
                   <th className="p-3 text-center w-40">Skor Akhir (V)</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {rankings.map(altRank => (
-                  <tr key={altRank.id} className="border-b-3 border-black">
-                    <td className="p-3 font-extrabold text-xs bg-gray-50 border-r-3 border-black">
+                  <tr key={altRank.id} className="hover:bg-slate-50/20 text-slate-700 text-xs">
+                    <td className="p-4 bg-slate-50/50 border-r border-slate-100 font-bold text-slate-800 text-xs">
                       {altRank.name}
                     </td>
-                    <td className="p-3 border-r-3 border-black font-mono text-xs leading-relaxed">
-                      <div className="flex flex-wrap gap-x-3 gap-y-1 justify-center">
+                    <td className="p-3 border-r border-slate-100 font-mono text-xs leading-relaxed">
+                      <div className="flex flex-wrap gap-1.5 justify-center">
                         {altRank.calculations.map((calc, idx) => (
-                          <span key={idx} className="bg-gray-100 px-2 py-0.5 border border-black text-[10px]">
-                            <span className="font-bold">{calc.criterionId}:</span> {calc.equation}
+                          <span key={idx} className="bg-slate-50 px-2 py-0.5 rounded border border-slate-100 text-[10px] text-slate-550">
+                            <span className="font-semibold text-slate-700">{calc.criterionId}:</span> {calc.equation}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="p-3 text-center font-black text-base bg-neo-pink/15">
+                    <td className="p-3 text-center font-bold text-base bg-indigo-50/30 text-indigo-600 font-mono">
                       {altRank.totalScore.toFixed(4)}
                     </td>
                   </tr>
@@ -237,3 +241,4 @@ const KalkulatorPage = () => {
 };
 
 export default KalkulatorPage;
+

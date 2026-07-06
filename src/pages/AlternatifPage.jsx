@@ -53,60 +53,60 @@ const AlternatifPage = () => {
     <div className="flex flex-col gap-6">
       
       {/* Page Title & Add Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-4 border-black pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
         <div>
-          <h2 className="text-3xl font-black uppercase flex items-center gap-2">
-            <Icon icon="ph:users-three-bold" className="text-neo-orange" />
+          <h2 className="text-xl md:text-2xl font-bold text-slate-800 flex items-center gap-2 tracking-tight">
+            <Icon icon="ph:users-three-bold" className="text-indigo-600" />
             <span>Data Alternatif</span>
           </h2>
-          <p className="font-extrabold text-xs text-gray-600">
+          <p className="text-xs text-slate-500 mt-1 font-normal">
             Daftar produk-produk jualan Lookmanstore.id yang akan dinilai kelayakannya untuk promosi.
           </p>
         </div>
         
         <button
           onClick={openAddModal}
-          className="flex items-center gap-2 px-5 py-3 bg-neo-orange border-3 border-black font-black text-sm shadow-[4px_4px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#000] transition-all cursor-pointer"
+          className="flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs md:text-sm rounded-xl transition-all shadow-sm cursor-pointer"
         >
-          <Icon icon="ph:plus-bold" className="text-lg" />
+          <Icon icon="ph:plus-bold" className="text-base" />
           <span>Tambah Alternatif</span>
         </button>
       </div>
 
       {/* Main Table Content */}
       {alternatives.length === 0 ? (
-        <div className="bg-white p-12 neo-border neo-shadow text-center flex flex-col items-center justify-center gap-4">
-          <Icon icon="ph:users-three-light" className="text-6xl text-gray-400" />
-          <h3 className="text-xl font-black">Data Kosong!</h3>
-          <p className="font-bold text-sm text-gray-500 max-w-sm">
+        <div className="bg-white p-12 rounded-2xl border border-slate-100 shadow-sm text-center flex flex-col items-center justify-center gap-4">
+          <Icon icon="ph:users-three-light" className="text-5xl text-slate-300" />
+          <h3 className="text-base font-bold text-slate-700">Data Alternatif Kosong</h3>
+          <p className="text-xs text-slate-400 max-w-sm font-normal">
             Belum ada data alternatif yang terdaftar. Klik tombol di kanan atas untuk menambahkan alternatif pertama Anda.
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto bg-white neo-border neo-shadow">
+        <div className="overflow-x-auto bg-white rounded-2xl border border-slate-100 shadow-sm">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-neo-orange border-b-3 border-black text-black">
-                <th className="p-4 font-black text-sm w-20 border-r-3 border-black">No</th>
-                <th className="p-4 font-black text-sm w-36 border-r-3 border-black">ID</th>
-                <th className="p-4 font-black text-sm border-r-3 border-black">Nama Alternatif</th>
-                <th className="p-4 font-black text-sm text-center w-48">Aksi</th>
+              <tr className="bg-slate-50 border-b border-slate-100 text-slate-500 uppercase tracking-wider text-[11px] font-semibold">
+                <th className="p-4 w-20 text-center">No</th>
+                <th className="p-4 w-36">ID Alternatif</th>
+                <th className="p-4">Nama Alternatif / Produk</th>
+                <th className="p-4 text-center w-36">Aksi</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-slate-100">
               {alternatives.map((alt, index) => (
                 <tr 
                   key={alt.id} 
-                  className="border-b-3 border-black hover:bg-gray-50 transition-colors"
+                  className="hover:bg-slate-50/40 transition-colors text-slate-700 text-xs font-medium"
                 >
-                  <td className="p-4 font-extrabold text-sm border-r-3 border-black">{index + 1}</td>
-                  <td className="p-4 font-mono text-sm border-r-3 border-black text-gray-600">{alt.id}</td>
-                  <td className="p-4 font-extrabold text-sm border-r-3 border-black">{alt.name}</td>
-                  <td className="p-4 flex items-center justify-center gap-3">
+                  <td className="p-4 text-center text-slate-400 font-semibold">{index + 1}</td>
+                  <td className="p-4 font-mono text-slate-400 text-[11px]">{alt.id}</td>
+                  <td className="p-4 font-bold text-slate-800 text-sm">{alt.name}</td>
+                  <td className="p-4 flex items-center justify-center gap-1.5">
                     {/* Edit button */}
                     <button
                       onClick={() => openEditModal(alt)}
-                      className="p-2 bg-neo-yellow border-2 border-black shadow-[2px_2px_0px_#000] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#000] font-black text-xs transition-all cursor-pointer"
+                      className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
                       title="Edit Alternatif"
                     >
                       <Icon icon="ph:pencil-simple-line-bold" className="text-base" />
@@ -114,7 +114,7 @@ const AlternatifPage = () => {
                     {/* Delete button */}
                     <button
                       onClick={() => handleDelete(alt.id, alt.name)}
-                      className="p-2 bg-neo-red text-white border-2 border-black shadow-[2px_2px_0px_#000] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#000] font-black text-xs transition-all cursor-pointer"
+                      className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
                       title="Hapus Alternatif"
                     >
                       <Icon icon="ph:trash-bold" className="text-base" />
@@ -127,55 +127,55 @@ const AlternatifPage = () => {
         </div>
       )}
 
-      {/* Neobrutalism Form Modal */}
+      {/* Modern Dialog Form Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm transition-all duration-150">
           <div 
-            className="bg-white max-w-md w-full neo-border neo-shadow-lg p-6 flex flex-col gap-4 animate-in fade-in zoom-in duration-150"
+            className="bg-white max-w-md w-full rounded-2xl border border-slate-100 shadow-xl p-6 flex flex-col gap-4 animate-in fade-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b-3 border-black pb-3">
-              <h3 className="text-xl font-black uppercase flex items-center gap-2">
-                <Icon icon={editMode ? 'ph:pencil-simple-line-bold' : 'ph:plus-bold'} />
-                <span>{editMode ? 'Edit Alternatif' : 'Tambah Alternatif'}</span>
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+              <h3 className="text-base font-bold text-slate-800 flex items-center gap-2">
+                <Icon icon={editMode ? 'ph:pencil-simple-line-bold' : 'ph:plus-bold'} className="text-indigo-600" />
+                <span>{editMode ? 'Edit Alternatif' : 'Tambah Alternatif Baru'}</span>
               </h3>
               <button 
                 onClick={() => setModalOpen(false)}
-                className="p-1 bg-[#F7F6F0] border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-neo-red hover:text-white transition-all cursor-pointer"
+                className="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-lg transition-colors cursor-pointer"
               >
-                <Icon icon="ph:x-bold" className="text-lg" />
+                <Icon icon="ph:x-bold" className="text-base" />
               </button>
             </div>
 
             {/* Modal Form Body */}
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
-                <label className="font-extrabold text-sm uppercase">Nama Alternatif :</label>
+                <label className="text-xs font-semibold text-slate-600 uppercase tracking-wide">Nama Alternatif :</label>
                 <input
                   type="text"
-                  placeholder="Masukkan nama alternatif (contoh: Kemeja Flanel Lookman)"
+                  placeholder="Contoh: Kemeja Flanel Lookman"
                   value={altName}
                   onChange={(e) => setAltName(e.target.value)}
-                  className="p-3 border-3 border-black bg-[#F7F6F0] font-bold text-sm shadow-[3px_3px_0px_#000] focus:translate-x-[-1px] focus:translate-y-[-1px] focus:shadow-[4px_4px_0px_#000] focus:outline-none transition-all"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500 bg-slate-50/50 text-slate-800 text-sm font-semibold transition-colors"
                   autoFocus
                 />
               </div>
 
               {/* Modal Buttons */}
-              <div className="flex justify-end gap-3 mt-4 border-t-3 border-black pt-4">
+              <div className="flex justify-end gap-2 mt-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 bg-gray-200 border-2 border-black font-extrabold text-xs shadow-[2px_2px_0px_#000] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#000] transition-all cursor-pointer"
+                  className="px-4 py-2 text-slate-500 hover:bg-slate-50 rounded-lg text-xs font-semibold transition-all cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-neo-orange border-2 border-black font-black text-xs shadow-[2px_2px_0px_#000] hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-[3px_3px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#000] transition-all cursor-pointer"
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition-all shadow-sm cursor-pointer"
                 >
-                  {editMode ? 'Simpan Perubahan' : 'Tambahkan'}
+                  {editMode ? 'Simpan' : 'Tambahkan'}
                 </button>
               </div>
             </form>
@@ -188,3 +188,4 @@ const AlternatifPage = () => {
 };
 
 export default AlternatifPage;
+
